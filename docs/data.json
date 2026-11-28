@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T16:07:05Z",
+ "updated": "2026-11-28T20:51:54Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -311,6 +311,21 @@
     },
     {
      "pos": 2,
+     "team": "Cill Dara 2nd XV",
+     "pld": 8,
+     "w": 5,
+     "d": 0,
+     "l": 3,
+     "pf": 221,
+     "pa": 163,
+     "diff": 58,
+     "bp": 2,
+     "bp4": null,
+     "bpl": 2,
+     "pts": 22
+    },
+    {
+     "pos": 3,
      "team": "Clondalkin 2nd XV",
      "pld": 7,
      "w": 5,
@@ -323,21 +338,6 @@
      "bp4": null,
      "bpl": 1,
      "pts": 21
-    },
-    {
-     "pos": 3,
-     "team": "Cill Dara 2nd XV",
-     "pld": 7,
-     "w": 4,
-     "d": 0,
-     "l": 3,
-     "pf": 206,
-     "pa": 158,
-     "diff": 48,
-     "bp": 2,
-     "bp4": null,
-     "bpl": 2,
-     "pts": 18
     },
     {
      "pos": 4,
@@ -372,13 +372,13 @@
     {
      "pos": 6,
      "team": "New Ross 2nd XV",
-     "pld": 7,
+     "pld": 8,
      "w": 2,
      "d": 1,
-     "l": 4,
-     "pf": 96,
-     "pa": 177,
-     "diff": -81,
+     "l": 5,
+     "pf": 101,
+     "pa": 192,
+     "diff": -91,
      "bp": 0,
      "bp4": null,
      "bpl": 0,
@@ -1581,13 +1581,13 @@
    "away": "Cill Dara 2nd XV",
    "venue": "FBD Park",
    "referee": "Niall Callery",
-   "homeScore": null,
-   "awayScore": null,
-   "homeTries": null,
-   "awayTries": null,
+   "homeScore": 5,
+   "awayScore": 15,
+   "homeTries": 1,
+   "awayTries": 2,
    "round": null,
    "note": null,
-   "status": "scheduled",
+   "status": "played",
    "concededBy": null
   },
   {
