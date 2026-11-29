@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-28T20:51:54Z",
+ "updated": "2026-11-29T00:29:42Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -159,17 +159,17 @@
     {
      "pos": 1,
      "team": "Cill Dara 1st XV",
-     "pld": 7,
-     "w": 5,
+     "pld": 8,
+     "w": 6,
      "d": 1,
      "l": 1,
-     "pf": 269,
-     "pa": 132,
-     "diff": 137,
+     "pf": 295,
+     "pa": 151,
+     "diff": 144,
      "bp": 7,
      "bp4": 6,
      "bpl": 1,
-     "pts": 29
+     "pts": 33
     },
     {
      "pos": 2,
@@ -249,17 +249,17 @@
     {
      "pos": 7,
      "team": "New Ross 1st XV",
-     "pld": 7,
+     "pld": 8,
      "w": 2,
      "d": 0,
-     "l": 5,
-     "pf": 121,
-     "pa": 205,
-     "diff": -84,
-     "bp": 2,
+     "l": 6,
+     "pf": 140,
+     "pa": 231,
+     "diff": -91,
+     "bp": 3,
      "bp4": 1,
-     "bpl": 1,
-     "pts": 10
+     "bpl": 2,
+     "pts": 11
     },
     {
      "pos": 8,
@@ -1600,13 +1600,13 @@
    "away": "Cill Dara 1st XV",
    "venue": "FBD Park",
    "referee": "Peter Lynch",
-   "homeScore": null,
-   "awayScore": null,
-   "homeTries": null,
-   "awayTries": null,
+   "homeScore": 19,
+   "awayScore": 26,
+   "homeTries": 3,
+   "awayTries": 2,
    "round": null,
    "note": null,
-   "status": "scheduled",
+   "status": "played",
    "concededBy": null
   },
   {
