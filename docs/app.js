@@ -1086,8 +1086,15 @@
       });
     });
     var list = Object.keys(rows).map(function (k) { return rows[k]; });
+    /* Level on points, the published table ranks on wins, not points
+       difference: on 30 Nov both North Kildare and Cill Dara were on 33, and
+       Sportlomo put North Kildare first on 7 wins to 6 despite a difference
+       of +43 against +144. Sorting on difference here put us top of a chart
+       whose own Tables tab said second. */
     list.sort(function (a, b) {
-      return (b.pts - a.pts) || ((b.pf - b.pa) - (a.pf - a.pa)) || (b.pf - a.pf) || a.team.localeCompare(b.team);
+      return (b.pts - a.pts) || ((b.w || 0) - (a.w || 0)) ||
+             ((b.pf - b.pa) - (a.pf - a.pa)) || (b.pf - a.pf) ||
+             a.team.localeCompare(b.team);
     });
     list.forEach(function (r, i) { r.pos = i + 1; });
     return list;
@@ -1155,6 +1162,17 @@
       for (var k = 0; k < t.length; k++) if (t[k].team === team) pts.push(t[k].pos);
     }
     if (pts.length < 2) return null;
+
+    /* Earlier rounds have to be worked out from results, but the current one
+       does not: when the league publishes its own table, that is the position
+       of record, so the last point on the line comes from it. The chart can
+       then never contradict the table directly above it. */
+    var cc = comp(compId);
+    if (cc.standingsSource === "table") {
+      (cc.standings || []).forEach(function (r) {
+        if (r.team === team && r.pos) pts[pts.length - 1] = Number(r.pos);
+      });
+    }
 
     var W = 300, H = 108, padL = 22, padR = 10, padT = 12, padB = 20;
     var iw = W - padL - padR, ih = H - padT - padB;
