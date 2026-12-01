@@ -226,5 +226,18 @@
    "name": "North Midlands Hosie Cup J1",
    "why": "Not tracked by request."
   }
+ ],
+ "manualFixtures": [
+  {
+   "comp": "lalor",
+   "round": "Final",
+   "date": "2027-01-02",
+   "time": null,
+   "home": "Cill Dara 1st XV",
+   "away": "North Kildare 1st XV",
+   "venue": "TBC",
+   "team": "1st",
+   "why": "Lalor Cup final, confirmed by the club before Sportlomo published it."
+  }
  ]
 }

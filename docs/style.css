@@ -649,3 +649,6 @@ main{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
   .tform{padding-left:26px}
   .tform .fdot{width:14px;height:14px;font-size:9px}
 }
+
+/* a button-shaped placeholder for something not yet known */
+.btn.is-off{opacity:.55;cursor:default;pointer-events:none}

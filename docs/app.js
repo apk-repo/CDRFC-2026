@@ -603,8 +603,15 @@
 
       var hero = el("section", "hero");
       hero.appendChild(el("div", "eyebrow", day.items.length > 1 ? "NEXT CLUB DAY" : "NEXT MATCH"));
-      hero.appendChild(el("h2", "hero-title", clubOnly(opponent(first)) + " \u2013 " + (homeDay ? "Home" : "Away")));
-      hero.appendChild(el("div", "hero-sub", fmtLongDay(d) + (oneVenue ? " · " + venueLine(first.venue) : "")));
+      /* A cup tie with no venue yet is not a home game just because the draw
+         listed us first; finals are usually played somewhere neutral. */
+      var venueKnown = first.venue && first.venue !== "TBC";
+      var side = comp(first.comp).type === "cup" && !venueKnown
+        ? (first.round ? first.round : "Cup tie")
+        : (homeDay ? "Home" : "Away");
+      hero.appendChild(el("h2", "hero-title", clubOnly(opponent(first)) + " \u2013 " + side));
+      hero.appendChild(el("div", "hero-sub", fmtLongDay(d) +
+        (oneVenue && venueKnown ? " · " + venueLine(first.venue) : "")));
       var wxHost = el("div", "wx-host");
       hero.appendChild(wxHost);
       attachWeather(wxHost, first);
@@ -623,7 +630,8 @@
       });
       cd.appendChild(grid);
       cd.appendChild(el("div", "cd-live", ""));
-      cd.appendChild(el("div", "cd-for", "to " + teamLabelFor(first.team) + " kick-off, " + first.time));
+      cd.appendChild(el("div", "cd-for", "to " + teamLabelFor(first.team) +
+        (first.time ? " kick-off, " + first.time : " kick-off \u00b7 time to be confirmed")));
       hero.appendChild(cd);
 
       day.items.forEach(function (f) {
@@ -653,10 +661,15 @@
         if (t) t.scrollIntoView({ behavior: "smooth" });
       };
       acts.appendChild(cal);
-      var dir = el("a", "btn btn-ghost", "Directions");
-      dir.href = mapsUrl(first.venue);
-      dir.target = "_blank"; dir.rel = "noopener";
-      acts.appendChild(dir);
+      /* No venue means no directions worth offering; "TBC, Ireland" helps nobody. */
+      if (venueKnown) {
+        var dir = el("a", "btn btn-ghost", "Directions");
+        dir.href = mapsUrl(first.venue);
+        dir.target = "_blank"; dir.rel = "noopener";
+        acts.appendChild(dir);
+      } else {
+        acts.appendChild(el("span", "btn btn-ghost is-off", "Venue to be confirmed"));
+      }
       hero.appendChild(acts);
       if (oneVenue) {
         var vd = venueDetail(first.venue);

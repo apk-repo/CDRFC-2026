@@ -1876,6 +1876,26 @@
    "concededBy": null
   },
   {
+   "id": "lalor-manual-00",
+   "date": "2027-01-02",
+   "time": null,
+   "comp": "lalor",
+   "team": "1st",
+   "home": "Cill Dara 1st XV",
+   "away": "North Kildare 1st XV",
+   "venue": "TBC",
+   "referee": null,
+   "homeScore": null,
+   "awayScore": null,
+   "homeTries": null,
+   "awayTries": null,
+   "round": "Final",
+   "note": null,
+   "status": "scheduled",
+   "concededBy": null,
+   "manual": true
+  },
+  {
    "id": "j22a-2027-01-10-36",
    "date": "2027-01-10",
    "time": "13:00",
@@ -2850,6 +2870,14 @@
    "kept": "Not tracked: https://leinsterrugby.sportlomo.com/league/217475/",
    "hidden": null,
    "why": "Not tracked by request."
+  },
+  {
+   "kind": "info",
+   "comp": "lalor",
+   "pair": "Lalor Cup",
+   "kept": "Cill Dara 1st XV v North Kildare 1st XV on 2027-01-02",
+   "hidden": null,
+   "why": "Lalor Cup final, confirmed by the club before Sportlomo published it. It will be replaced by the published fixture as soon as Sportlomo lists it."
   }
  ],
  "counts": {

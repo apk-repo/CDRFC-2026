@@ -514,26 +514,45 @@ def build_ics(name, fixtures, club_short):
     for f in fixtures:
         if not f["date"]:
             continue
-        start = datetime.strptime(f["date"] + " " + (f["time"] or "12:00"), "%Y-%m-%d %H:%M")
-        end = start + timedelta(minutes=110)
         title = "%s v %s" % (f["home"], f["away"])
         if f["status"] == "called-off":
             title = "CALLED OFF: " + title
         desc = []
         if f.get("round"):
             desc.append(f["round"])
+        if not f["time"]:
+            desc.append("Kick-off time to be confirmed")
+        if (f["venue"] or "TBC") == "TBC":
+            desc.append("Venue to be confirmed")
         if f.get("referee"):
             desc.append("Referee: " + f["referee"])
-        out += [
-            "BEGIN:VEVENT",
-            "UID:%s@cilldara" % f["id"],
-            "DTSTAMP:" + now,
-            "DTSTART;TZID=Europe/Dublin:" + start.strftime("%Y%m%dT%H%M%S"),
-            "DTEND;TZID=Europe/Dublin:" + end.strftime("%Y%m%dT%H%M%S"),
+
+        # A fixture with no kick-off time goes in as an all-day entry. Guessing
+        # midday would put a confident, wrong appointment in people's diaries.
+        if f["time"]:
+            start = datetime.strptime(f["date"] + " " + f["time"], "%Y-%m-%d %H:%M")
+            end = start + timedelta(minutes=110)
+            when = ["DTSTART;TZID=Europe/Dublin:" + start.strftime("%Y%m%dT%H%M%S"),
+                    "DTEND;TZID=Europe/Dublin:" + end.strftime("%Y%m%dT%H%M%S")]
+        else:
+            day = datetime.strptime(f["date"], "%Y-%m-%d")
+            when = ["DTSTART;VALUE=DATE:" + day.strftime("%Y%m%d"),
+                    "DTEND;VALUE=DATE:" + (day + timedelta(days=1)).strftime("%Y%m%d")]
+
+        if f["status"] == "called-off":
+            status = "CANCELLED"
+        elif not f["time"] or (f["venue"] or "TBC") == "TBC":
+            status = "TENTATIVE"
+        else:
+            status = "CONFIRMED"
+
+        out += ["BEGIN:VEVENT",
+                "UID:%s@cilldara" % f["id"],
+                "DTSTAMP:" + now] + when + [
             "SUMMARY:" + ics_escape(title),
             "LOCATION:" + ics_escape(f["venue"] or "TBC"),
             "DESCRIPTION:" + ics_escape(" \u00b7 ".join(desc)),
-            "STATUS:" + ("CANCELLED" if f["status"] == "called-off" else "CONFIRMED"),
+            "STATUS:" + status,
             "END:VEVENT",
         ]
     out.append("END:VCALENDAR")
@@ -599,6 +618,49 @@ def sanity(data, today):
     if rows_in and data["counts"]["merged"] / float(rows_in) > 0.4:
         problems.append("merged %d of %d rows" % (data["counts"]["merged"], rows_in))
     return problems
+
+
+def manual_fixtures(cfg, comps_by_id):
+    """
+    Fixtures the club knows about before Sportlomo publishes them.
+
+    A cup final is drawn and announced long before it appears on the feed, and
+    the app is useless for the biggest game of the season if it has to wait.
+    These are shaped exactly like a scraped fixture and go through the same
+    de-duplication, and because rank() prefers a fixture that has a date, a
+    time and a real venue, the published version supersedes the hand-entered
+    one automatically on the run after it appears. Nothing to undo.
+    """
+    out, notes = [], []
+    for i, m in enumerate(cfg.get("manualFixtures") or []):
+        cid = m.get("comp")
+        if cid not in comps_by_id:
+            notes.append({"kind": "attention", "comp": None, "pair": "manual fixture",
+                          "kept": "%s v %s" % (m.get("home"), m.get("away")),
+                          "hidden": None,
+                          "why": "Entered by hand against competition '%s', which is not "
+                                 "in sources.json, so it was dropped." % cid})
+            continue
+        venue = (m.get("venue") or "").strip() or "TBC"
+        out.append({
+            "id": "%s-manual-%02d" % (cid, i),
+            "date": m.get("date"), "time": m.get("time") or None,
+            "comp": cid, "team": m.get("team"),
+            "home": m["home"], "away": m["away"],
+            "venue": venue, "referee": m.get("referee") or None,
+            "homeScore": None, "awayScore": None,
+            "homeTries": None, "awayTries": None,
+            "round": m.get("round"), "note": m.get("note"),
+            "status": "scheduled", "concededBy": None,
+            "manual": True,
+        })
+        notes.append({"kind": "info", "comp": cid, "pair": comps_by_id[cid]["name"],
+                      "kept": "%s v %s on %s" % (m["home"], m["away"], m.get("date") or "a date TBC"),
+                      "hidden": None,
+                      "why": (m.get("why") or "Entered by hand.") +
+                             " It will be replaced by the published fixture as soon as "
+                             "Sportlomo lists it."})
+    return out, notes
 
 
 def main():
@@ -758,6 +820,12 @@ def main():
               % (comp["id"], len(fixtures), sum(f["status"] == "played" for f in fixtures),
                  record.get("standingsSource", "-"), len(record["standings"]), len(pages)),
               file=sys.stderr)
+
+    man, man_notes = manual_fixtures(cfg, {c["id"]: c for c in cfg["competitions"]})
+    if man:
+        all_fixtures += man
+        notes += man_notes
+        print("added %d hand-entered fixture(s)" % len(man), file=sys.stderr)
 
     rows_in = len(all_fixtures)
     kept, issues, merged = dedupe(all_fixtures, cfg["competitions"])
