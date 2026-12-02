@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-30T20:09:15Z",
+ "updated": "2026-12-02T04:18:24Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -2881,8 +2881,8 @@
   }
  ],
  "counts": {
-  "rowsIn": 125,
-  "kept": 125,
+  "rowsIn": 126,
+  "kept": 126,
   "merged": 0,
   "attention": 1
  }
