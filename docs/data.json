@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-04T09:54:19Z",
+ "updated": "2026-12-05T01:44:13Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1808,7 +1808,7 @@
    "home": "Longford 2nd XV",
    "away": "New Ross 2nd XV",
    "venue": "Precision Health Park",
-   "referee": null,
+   "referee": "Natanael Costa Wallace (Pending)",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
