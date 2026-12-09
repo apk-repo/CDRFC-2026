@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-08T19:28:06Z",
+ "updated": "2026-12-09T22:19:32Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1751,7 +1751,7 @@
    "home": "North Kildare 1st XV",
    "away": "Clondalkin 1st XV",
    "venue": "The Maws Kilcock",
-   "referee": "Fergus Balfe",
+   "referee": "Paul Manning",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
@@ -1789,7 +1789,7 @@
    "home": "Cill Dara 1st XV",
    "away": "Newbridge 1st XV",
    "venue": "Silken Thomas Park",
-   "referee": "Paul Manning (Pending)",
+   "referee": "Fergus Balfe (Pending)",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
@@ -1876,14 +1876,14 @@
    "concededBy": null
   },
   {
-   "id": "lalor-manual-00",
+   "id": "lalor-2027-01-02-01",
    "date": "2027-01-02",
-   "time": null,
+   "time": "14:00",
    "comp": "lalor",
    "team": "1st",
    "home": "Cill Dara 1st XV",
    "away": "North Kildare 1st XV",
-   "venue": "TBC",
+   "venue": "The Showgrounds",
    "referee": null,
    "homeScore": null,
    "awayScore": null,
@@ -1892,8 +1892,7 @@
    "round": "Final",
    "note": null,
    "status": "scheduled",
-   "concededBy": null,
-   "manual": true
+   "concededBy": null
   },
   {
    "id": "j22a-2027-01-10-36",
@@ -2848,6 +2847,14 @@
  ],
  "issues": [
   {
+   "kind": "duplicate",
+   "comp": "lalor",
+   "pair": "Cill Dara 1st XV v North Kildare 1st XV",
+   "kept": "Sat 2 Jan 14:00 \u00b7 Final \u00b7 The Showgrounds",
+   "hidden": "Sat 2 Jan \u00b7 Final \u00b7 TBC",
+   "why": "Same tie in the same competition. Kept the row with the stronger evidence: a result, then a real date and venue, then a placeholder."
+  },
+  {
    "kind": "attention",
    "comp": "towns",
    "pair": "Bank of Ireland Provincial Towns Cup",
@@ -2881,9 +2888,9 @@
   }
  ],
  "counts": {
-  "rowsIn": 126,
+  "rowsIn": 127,
   "kept": 126,
-  "merged": 0,
+  "merged": 1,
   "attention": 1
  }
 }
