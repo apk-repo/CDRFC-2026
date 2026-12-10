@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-09T22:19:32Z",
+ "updated": "2026-12-10T23:58:51Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1789,7 +1789,7 @@
    "home": "Cill Dara 1st XV",
    "away": "Newbridge 1st XV",
    "venue": "Silken Thomas Park",
-   "referee": "Fergus Balfe (Pending)",
+   "referee": "Berney White",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
@@ -1808,7 +1808,7 @@
    "home": "Longford 2nd XV",
    "away": "New Ross 2nd XV",
    "venue": "Precision Health Park",
-   "referee": null,
+   "referee": "Oliver Clarke",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
