@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10T23:58:51Z",
+ "updated": "2026-12-12T00:24:16Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1827,14 +1827,14 @@
    "home": "Roscrea 2nd XV",
    "away": "Portlaoise 2nd XV",
    "venue": "Streamstown",
-   "referee": "Adam Kealy",
+   "referee": null,
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
    "awayTries": null,
    "round": null,
-   "note": null,
-   "status": "scheduled",
+   "note": "Game Off",
+   "status": "called-off",
    "concededBy": null
   },
   {
