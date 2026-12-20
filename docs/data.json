@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T17:41:49Z",
+ "updated": "2026-12-20T22:16:48Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1812,7 +1812,7 @@
    "home": "Newbridge 1st XV",
    "away": "New Ross 1st XV",
    "venue": "Rosetown",
-   "referee": "Jason LeLievre (Pending)",
+   "referee": "Jason LeLievre",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
