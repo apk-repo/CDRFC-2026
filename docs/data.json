@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20T13:11:54Z",
+ "updated": "2026-12-20T17:41:49Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1755,7 +1755,7 @@
    "home": "Portlaoise 2nd XV",
    "away": "Cill Dara 2nd XV",
    "venue": "Togher",
-   "referee": "Mark Gahan (Pending)",
+   "referee": "Mark Gahan",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
