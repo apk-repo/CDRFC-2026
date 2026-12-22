@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22T14:55:32Z",
+ "updated": "2026-12-22T23:47:22Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1736,7 +1736,7 @@
    "home": "Newbridge 2nd XV",
    "away": "New Ross 2nd XV",
    "venue": "Rosetown",
-   "referee": "Enda Finn (Pending)",
+   "referee": null,
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
