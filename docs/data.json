@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T14:26:48Z",
+ "updated": "2026-12-27T18:26:07Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1735,7 +1735,7 @@
    "home": "Longford 2nd XV",
    "away": "North Kildare 2nd XV",
    "venue": "Precision Health Park",
-   "referee": "Julian Pringle (Pending)",
+   "referee": "Julian Pringle",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
