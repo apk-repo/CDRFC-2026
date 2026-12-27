@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T22:44:07Z",
+ "updated": "2026-12-27T14:26:48Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -444,7 +444,7 @@
    "type": "cup",
    "zones": {},
    "tryBonus": true,
-   "status": "live",
+   "status": "not-drawn",
    "source": "https://leinsterrugby.sportlomo.com/league/221315/",
    "sources": [
     "https://leinsterrugby.sportlomo.com/league/221315/"
@@ -2584,22 +2584,6 @@
  ],
  "issues": [
   {
-   "kind": "duplicate",
-   "comp": "lalor",
-   "pair": "Cill Dara 1st XV v North Kildare 1st XV",
-   "kept": "Sat 2 Jan 14:00 \u00b7 Final \u00b7 The Showgrounds \u00b7 Jason Teahan",
-   "hidden": "Sat 2 Jan \u00b7 Final \u00b7 TBC",
-   "why": "Same tie in the same competition. Kept the row with the stronger evidence: a result, then a real date and venue, then a placeholder."
-  },
-  {
-   "kind": "attention",
-   "comp": "towns",
-   "pair": "Bank of Ireland Provincial Towns Cup",
-   "kept": "New round found: https://leinsterrugby.sportlomo.com/league/221315/",
-   "hidden": null,
-   "why": "Sportlomo publishes each cup round as its own competition page. This one was picked up automatically; add it to sources.json under that competition's urls to make it permanent."
-  },
-  {
    "kind": "info",
    "comp": null,
    "pair": "Mens Friendlies",
@@ -2614,20 +2598,12 @@
    "kept": "Not tracked: https://leinsterrugby.sportlomo.com/league/217475/",
    "hidden": null,
    "why": "Not tracked by request."
-  },
-  {
-   "kind": "info",
-   "comp": "lalor",
-   "pair": "Lalor Cup",
-   "kept": "Cill Dara 1st XV v North Kildare 1st XV on 2027-01-02",
-   "hidden": null,
-   "why": "Lalor Cup final, confirmed by the club before Sportlomo published it. It will be replaced by the published fixture as soon as Sportlomo lists it."
   }
  ],
  "counts": {
-  "rowsIn": 113,
+  "rowsIn": 112,
   "kept": 112,
-  "merged": 1,
-  "attention": 1
+  "merged": 0,
+  "attention": 0
  }
 }
