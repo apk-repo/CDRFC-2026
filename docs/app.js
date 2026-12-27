@@ -603,12 +603,22 @@
 
       var hero = el("section", "hero");
       hero.appendChild(el("div", "eyebrow", day.items.length > 1 ? "NEXT CLUB DAY" : "NEXT MATCH"));
-      /* A cup tie with no venue yet is not a home game just because the draw
-         listed us first; finals are usually played somewhere neutral. */
+      /* A cup tie is not a home game just because the draw listed us first.
+         The Lalor Cup final is at Athy: neither club's ground. Trust the
+         venue, not the running order, and say so when it is neither. */
       var venueKnown = first.venue && first.venue !== "TBC";
-      var side = comp(first.comp).type === "cup" && !venueKnown
-        ? (first.round ? first.round : "Cup tie")
-        : (homeDay ? "Home" : "Away");
+      var ourGround = D.club && D.club.homeVenue;
+      var vClub = (venueInfo(first.venue) || {}).club;
+      var neutral = venueKnown && ourGround && first.venue !== ourGround &&
+                    vClub && !isCD(vClub) &&
+                    clubOnly(opponent(first)).toLowerCase().indexOf(
+                      vClub.replace(/ RFC$/, "").toLowerCase()) === -1;
+      var side;
+      if (comp(first.comp).type === "cup" && (!venueKnown || neutral)) {
+        side = first.round ? first.round : "Cup tie";
+      } else {
+        side = homeDay ? "Home" : "Away";
+      }
       hero.appendChild(el("h2", "hero-title", clubOnly(opponent(first)) + " \u2013 " + side));
       hero.appendChild(el("div", "hero-sub", fmtLongDay(d) +
         (oneVenue && venueKnown ? " · " + venueLine(first.venue) : "")));
@@ -913,31 +923,79 @@
     return row;
   }
 
+  function cupRow(f, mine, sep, showRound) {
+    var row = el("div", "res-row" + (sep ? " sep" : "") + (mine ? "" : " dim"));
+    var body = el("div", "res-body");
+    if (showRound && f.round) body.appendChild(el("div", "round", f.round.toUpperCase()));
+    if (f.homeScore != null) body.appendChild(scoreline(f));
+    else {
+      var t = el("div", "res-title");
+      t.appendChild(el("span", "nw", f.home));
+      t.appendChild(document.createTextNode(" v "));
+      t.appendChild(el("span", "nw", f.away));
+      body.appendChild(t);
+    }
+    body.appendChild(el("div", "res-meta",
+      fmtDay(parseDT(f)) + " · " + (f.time || "TBC") + " · " + f.venue +
+      (f.referee ? " · " + f.referee : "")));
+    row.appendChild(body);
+    return row;
+  }
+
   function cupsInto(root) {
     var cups = D.competitions.filter(function (c) { return c.type === "cup"; });
     cups.filter(function (c) { return c.status !== "not-drawn"; }).forEach(function (c) {
       root.appendChild(el("div", "label", c.name.toUpperCase() + " · " + teamLabelFor(c.team).toUpperCase()));
       var card = el("div", "card");
-      D.fixtures.filter(function (f) { return f.comp === c.id; })
-        .sort(function (a, b) { return parseDT(a) - parseDT(b); })
-        .forEach(function (f, i) {
-          var mine = isCD(f.home) || isCD(f.away);
-          var row = el("div", "res-row" + (i ? " sep" : "") + (mine ? "" : " dim"));
-          var body = el("div", "res-body");
-          body.appendChild(el("div", "round", (f.round || "").toUpperCase() + (mine ? "" : " · OTHER SIDE OF THE DRAW")));
-          if (f.homeScore != null) body.appendChild(scoreline(f));
-          else {
-            var t = el("div", "res-title");
-            t.appendChild(el("span", "nw", f.home));
-            t.appendChild(document.createTextNode(" v "));
-            t.appendChild(el("span", "nw", f.away));
-            body.appendChild(t);
-          }
-          body.appendChild(el("div", "res-meta",
-            fmtDay(parseDT(f)) + " · " + (f.time || "TBC") + " · " + f.venue + (f.referee ? " · " + f.referee : "")));
-          row.appendChild(body);
-          card.appendChild(row);
-        });
+      var all = D.fixtures.filter(function (f) { return f.comp === c.id; })
+        .sort(function (a, b) { return parseDT(a) - parseDT(b); });
+
+      /* Group by round and put our own tie first. A ten-tie opening round
+         sorted purely by kick-off buried Cill Dara at the bottom of nine
+         greyed-out rows, which reads as the draw not being there at all. */
+      var order = [], byRound = {};
+      all.forEach(function (f) {
+        var k = f.round || "";
+        if (!byRound[k]) { byRound[k] = []; order.push(k); }
+        byRound[k].push(f);
+      });
+
+      var n = 0;
+      order.forEach(function (k) {
+        var games = byRound[k];
+        var ours = games.filter(function (f) { return isCD(f.home) || isCD(f.away); });
+        var rest = games.filter(function (f) { return !isCD(f.home) && !isCD(f.away); });
+        ours.forEach(function (f) { card.appendChild(cupRow(f, true, n++ > 0, true)); });
+        if (!rest.length) return;
+        /* A round we are not in at all folds too, so our own games always lead.
+           Sportlomo leaves the round blank on some ties, which otherwise land
+           as unlabelled rows in the middle of our own run.
+
+           Folded by hand rather than with <details>: the native element did
+           not hide its contents reliably here, and a closed fold that still
+           shows everything is worse than no fold. */
+        var none = !ours.length;
+        var fold = el("div", "cup-rest");
+        var btn = el("button", "cup-more", none
+          ? (k ? k : "Other ties in this competition") + " · " + rest.length +
+            (rest.length === 1 ? " tie" : " ties")
+          : (rest.length === 1 ? "The other tie in this round"
+                               : "The other " + rest.length + " ties in this round"));
+        btn.type = "button";
+        btn.setAttribute("aria-expanded", "false");
+        var body = el("div", "cup-more-body");
+        rest.forEach(function (f, j) { body.appendChild(cupRow(f, false, j > 0, none && !k)); });
+        btn.onclick = function () {
+          var open = fold.className.indexOf("open") > -1;
+          fold.className = "cup-rest" + (open ? "" : " open");
+          btn.setAttribute("aria-expanded", open ? "false" : "true");
+        };
+        fold.appendChild(btn);
+        fold.appendChild(body);
+        card.appendChild(fold);
+        n++;
+        return;
+      });
       root.appendChild(card);
     });
     var pending = cups.filter(function (c) { return c.status === "not-drawn"; });

@@ -652,3 +652,16 @@ main{padding-bottom:calc(20px + env(safe-area-inset-bottom,0px))}
 
 /* a button-shaped placeholder for something not yet known */
 .btn.is-off{opacity:.55;cursor:default;pointer-events:none}
+
+/* the rest of a cup round, folded away so our own tie leads */
+.cup-rest{border-top:1px solid var(--sep)}
+.cup-more{
+  display:block;width:100%;box-sizing:border-box;
+  padding:12px 14px;border:0;background:none;text-align:left;
+  font:inherit;font-size:13px;color:var(--muted);cursor:pointer;
+}
+.cup-more::after{content:"+";float:right;font-weight:700;opacity:.7}
+.cup-rest.open .cup-more::after{content:"\2212"}
+.cup-more:hover{color:var(--text)}
+.cup-more-body{display:none}
+.cup-rest.open .cup-more-body{display:block;border-top:1px solid var(--sep)}

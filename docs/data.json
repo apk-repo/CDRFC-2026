@@ -122,6 +122,24 @@
    "town": "Clane, Co. Kildare",
    "verified": "2026-11-05",
    "source": "clanerfc.com"
+  },
+  "The Showgrounds": {
+   "club": "Athy RFC",
+   "address": "The Showgrounds, Dublin Road, Athy, Co. Kildare",
+   "eircode": "R14 XV27",
+   "town": "Athy, Co. Kildare",
+   "note": "Neutral ground for the Lalor Cup final. East of Athy on the Dublin road, off the N78.",
+   "verified": "2026-12-27",
+   "source": "athyrugbyclub.com"
+  },
+  "Park Lane": {
+   "club": "Wexford Wanderers RFC",
+   "address": "O'Driscolls Park, Park Lane, Wexford, Co. Wexford",
+   "eircode": "Y35 V668",
+   "town": "Wexford, Co. Wexford",
+   "note": "Shared with Wexford Wanderers Cricket Club.",
+   "verified": "2026-12-27",
+   "source": "clubforce.com / pitchero.com"
   }
  },
  "teams": [
