@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28T17:40:01Z",
+ "updated": "2026-12-29T02:19:42Z",
  "club": {
   "name": "Cill Dara RFC",
   "short": "Cill Dara",
@@ -1754,7 +1754,7 @@
    "home": "Newbridge 2nd XV",
    "away": "New Ross 2nd XV",
    "venue": "Rosetown",
-   "referee": null,
+   "referee": "Anthony Hubbock",
    "homeScore": null,
    "awayScore": null,
    "homeTries": null,
